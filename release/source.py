@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from verify import archive, report
 
-FILES = '''AGENTS.md README.md README.fa.md CHANGELOG.md THIRD_PARTY.md pyproject.toml requirements.lock
+FILES = '''AGENTS.md README.md README.fa.md START-HERE.fa.md run.bat CHANGELOG.md THIRD_PARTY.md pyproject.toml requirements.lock
  docs/README.md docs/DECISIONS.md docs/ERRORS.md docs/LEARNINGS.md docs/PROJECT_STATUS.md docs/UI.png docs/Demo.gif
  release/README.md release/desktop.py release/build.ps1 release/check.ps1 release/build.py release/verify.py
  release/setup.iss release/studio.spec release/windows.lock release/source.py release/licenses/GPL-3 release/licenses/LGPL-3

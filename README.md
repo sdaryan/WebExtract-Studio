@@ -16,6 +16,10 @@ Persian desktop tool for extracting authorized static HTML tables and lists. **L
 
 ## Download and run from source
 
+**Windows source shortcut:** Install 64-bit Python 3.11–3.13, extract the trusted Source ZIP, then double-click [run.bat](run.bat) beside `pyproject.toml`. It checks the local environment and installs missing prerequisites, including Chromium, as needed. First setup needs internet access. Windows acceptance is pending. [راهنمای اجرای ویندوز و رفع خطا](START-HERE.fa.md)
+
+For manual setup instead:
+
 1. From the trusted repository choose **Code → Download ZIP**, extract it, then open the project root. Check [release notes](RELEASE.md) for binary availability. Do not run an unverified package with the same name.
 2. Use CPython 3.11 with pip and venv (metadata allows 3.11–3.13). Create `python -m venv .venv`. Activate with `source .venv/bin/activate` on Unix or `.\.venv\Scripts\Activate.ps1` in PowerShell. The GUI needs a display and Qt runtime libraries. Linux may require Playwright system libraries; consult the [browser guide](https://playwright.dev/python/docs/browsers).
 3. Install from the root; the initial browser and package downloads need network access.
