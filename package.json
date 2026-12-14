@@ -1,0 +1,10 @@
+{
+  "name": "webextract-studio",
+  "version": "1.0.0",
+  "description": "CLI launcher for authorized static HTML extraction",
+  "license": "SEE LICENSE IN LICENSE",
+  "bin": {"webextract-studio": "bin/webextract.js"},
+  "engines": {"node": ">=20"},
+  "files": ["bin/webextract.js", "requirements.lock", "src/webextract/*.py", "src/webextract/picker.js", "THIRD_PARTY.md"],
+  "scripts": {"test": "node bin/webextract.js --help && node bin/mpx webextract-studio --help"}
+}

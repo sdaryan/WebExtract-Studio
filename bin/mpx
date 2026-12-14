@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+// Repository-only convenience; never resolve arbitrary packages from the registry.
+if (process.argv.splice(2, 1)[0] !== 'webextract-studio') {
+  console.error('Usage: mpx webextract-studio [options]');
+  process.exit(2);
+}
+require('./webextract.js');
