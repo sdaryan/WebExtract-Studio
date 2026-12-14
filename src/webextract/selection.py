@@ -5,7 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.async_api import Error
-from .browser import READ_ROWS, driver
+from .browser import READ_ROWS, browser_options, driver
 from .model import Limits, Project, Column, Stop
 from .network import Network, AGENT
 
@@ -93,7 +93,7 @@ async def preview(project, labels=None, *, headless=False):
             doc = await Network(client, project, Limits(), lambda _: None).document(project.start_url)
         finally:
             await client.dispose()
-        browser = await pw.chromium.launch(headless=headless or labels is None)
+        browser = await pw.chromium.launch(headless=headless or labels is None, **browser_options())
         try:
             if labels is not None:
                 page = await snapshot(browser, doc, True)

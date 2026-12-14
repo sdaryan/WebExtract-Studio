@@ -1,5 +1,6 @@
 """Render approved HTML offline. A Next click proposes a URL, never fetches it."""
 import asyncio
+import os
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 from playwright.async_api import async_playwright
@@ -15,6 +16,11 @@ READ_ROWS = '''(rows, columns) => rows.map(row => columns.map(col => {
     if (!raw || !raw.trim()) return '';
     try { return new URL(raw, document.baseURI).href; } catch { return 'invalid:'; }
 }))'''
+
+
+def browser_options():
+    channel = os.environ.get('WEBEXTRACT_BROWSER_CHANNEL')
+    return {'channel': channel} if channel in ('msedge', 'chrome') else {}
 
 
 async def render(context, document, project, timeout, commit, last):
@@ -83,7 +89,7 @@ async def extract(project, limits, commit, retry, target, previous, pages):
     if not target:
         return
     async with driver() as pw:
-        browser = await pw.chromium.launch(timeout=limits.timeout * 1000)
+        browser = await pw.chromium.launch(timeout=limits.timeout * 1000, **browser_options())
         try:
             context = await browser.new_context(offline=True, java_script_enabled=False,
                                                 service_workers='block', accept_downloads=False)

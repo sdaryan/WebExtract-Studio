@@ -29,8 +29,16 @@ echo Installing project dependencies. Internet access may be required.
 "%VP%" -I -m pip install --no-build-isolation --no-deps -e . || goto installerror
 
 :browser
-"%VP%" -I -c "from playwright.sync_api import sync_playwright; from pathlib import Path; import sys; p=sync_playwright().start(); ok=Path(p.chromium.executable_path).is_file(); p.stop(); sys.exit(not ok)" || goto chromium
-goto launch
+set "WEBEXTRACT_BROWSER_CHANNEL="
+"%VP%" -I -c "from pathlib import Path; from playwright.sync_api import sync_playwright; p=sync_playwright().start(); Path(p.chromium.executable_path).stat(); b=p.chromium.launch(timeout=15000); b.close(); p.stop()" >nul 2>&1 && goto launch
+for %%B in (msedge chrome) do (
+    echo Checking installed browser: %%B...
+    "%VP%" -I -c "from playwright.sync_api import sync_playwright; p=sync_playwright().start(); b=p.chromium.launch(channel='%%B',timeout=15000); b.close(); p.stop()" >nul 2>&1 && (
+        set "WEBEXTRACT_BROWSER_CHANNEL=%%B"
+        echo Using installed browser: %%B. Skipping Chromium download.
+        goto launch
+    )
+)
 
 :chromium
 echo Installing Chromium for Playwright...
@@ -60,7 +68,7 @@ goto fail
 echo Python installation failed. Review the pip error above. Do not bypass hash checks.
 goto fail
 :browsererror
-echo Chromium setup failed. Check the connection and the error above.
+echo Chromium setup failed. For HTTP 403, check Edge or Chrome and see START-HERE.fa.md.
 :fail
 popd
 :patherror
